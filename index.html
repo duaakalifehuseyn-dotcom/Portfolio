@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diego Ultra Portfolio DUAA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+    <style>
+/* Hero Section Fullscreen Image */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* يغطي كامل الشاشة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+/* الخلفية */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('./img/a98f82ab-242f-49a3-9ee7-5772dfcbcf3b.jpg') no-repeat center center;
+  background-size: cover;
+  z-index: -1; /* لتكون خلف النص */
+}
+
+/* النص */
+.hero-title {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 0 0 15px #0ff;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+
+      /* ====== Global Styles ====== */
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+        background-color: #010a10;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        transition: 0.3s;
+        position: relative;
+      }
+      a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0%;
+        height: 2px;
+        background: #0ff;
+        transition: 0.4s;
+        transform: translateX(-50%);
+      }
+      a:hover::after {
+        width: 100%;
+      }
+      a:hover {
+        color: #0ff !important;
+        text-shadow: 0 0 15px #0ff;
+      }
+
+      /* ====== Navbar ====== */
+      .navbar {
+        background: rgba(0, 0, 0, 0.7);
+        transition: 0.5s;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.9);
+        box-shadow: 0 0 20px #0ff;
+      }
+      .navbar-brand {
+        font-size: 28px;
+        font-weight: bold;
+        color: #0ff;
+        text-shadow: 0 0 8px #0ff;
+      }
+      .nav-link {
+        color: #fff !important;
+        margin-left: 15px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .nav-link:hover {
+        color: #ff0 !important;
+        text-shadow: 0 0 12px #ff0;
+      }
+
+      /* ====== Canvas Background ====== */
+      #bgCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      /* ====== Hero Section ====== */
+      .hero-section {
+        position: relative;
+        padding-top: 70px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero-title {
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 0 0 15px #0ff;
+        margin-bottom: 30px;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        justify-items: center;
+        perspective: 1000px;
+      }
+      .hero-grid img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 15px;
+        opacity: 0;
+        transform: translateY(50px) rotateY(10deg);
+        transition: 1s, transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        box-shadow: 0 0 20px #0ff;
+      }
+      .hero-grid img.show {
+        opacity: 1;
+        transform: translateY(0) rotateY(0deg);
+      }
+
+      /* ====== Sections ====== */
+      .section {
+        padding: 80px 20px;
+        margin-top: 50px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: all 1s;
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      .section h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        color: #0ff;
+        text-shadow: 0 0 8px #0ff;
+      }
+      .section.parallax {
+        background-attachment: fixed;
+        background-size: cover;
+      }
+
+      /* ====== About Me ====== */
+      .about p {
+        text-align: center;
+        font-size: 1.2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        margin-bottom: 30px;
+      }
+      .language-marquee {
+        display: flex;
+        overflow: hidden;
+        gap: 50px;
+        justify-content: center;
+      }
+      .language-slow {
+        display: inline-block;
+        animation: slowMove 6s linear infinite;
+      }
+      .language-slow:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .language-slow:nth-child(2) {
+        animation-delay: 1s;
+      }
+      .language-slow:nth-child(3) {
+        animation-delay: 2s;
+      }
+      .language-slow:nth-child(4) {
+        animation-delay: 3s;
+      }
+      .language-slow:nth-child(5) {
+        animation-delay: 4s;
+      }
+      .language-slow:nth-child(6) {
+        animation-delay: 5s;
+      }
+      @keyframes slowMove {
+        0% {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        20% {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+        80% {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+      }
+
+      /* Progress Bars */
+      .skills-section .progress {
+        height: 25px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .skills-section .progress-bar {
+        font-weight: 500;
+        transition: width 2s ease-in-out;
+      }
+
+      /* ====== Services ====== */
+      .services .card {
+        background: oklab(90.541% -0.14945 -0.0395 / 0.66);
+        border: none;
+        border-radius: 15px;
+        padding: 20px;
+        transition: transform 0.5s, box-shadow 0.5s;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .services .card::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: hsla(194, 100%, 50%, 0.655);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.5s;
+      }
+      .services .card:hover::after {
+        width: 300px;
+        height: 300px;
+      }
+      .services .card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 0 35px #0ff;
+      }
+
+      /* ====== Portfolio ====== */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .portfolio-grid img {
+        width: 100%;
+        border-radius: 15px;
+        transition: transform 0.5s, box-shadow 0.5s;
+        cursor: pointer;
+      }
+      .portfolio-grid img:hover {
+        transform: scale(1.05) rotate(-2deg);
+        box-shadow: 0 0 35px #0ff;
+      }
+
+      /* ====== Contact ====== */
+      .contact form {
+        background: rgba(0, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #0ff;
+        transition: box-shadow 0.5s, transform 0.5s;
+      }
+      .contact form:hover {
+        box-shadow: 0 0 60px #0ff;
+        transform: scale(1.02);
+      }
+      .contact h2 {
+        text-align: center;
+        color: #0ff;
+        text-shadow: 0 0 12px #0ff;
+      }
+
+      /* ====== Footer ====== */
+      footer {
+        background: rgba(0, 0, 0, 0.7);
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 50px;
+        color: #0ff;
+        text-shadow: 0 0 8px #0ff;
+      }
+
+      /* Ripple Effect for buttons */
+      .btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.3);
+        display: block;
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        opacity: 1;
+        pointer-events: none;
+        transition: transform 0.6s, opacity 1s;
+      }
+      .btn:active:after {
+        transform: scale(3);
+        opacity: 0;
+        transition: 0s;
+      }
+
+      /* Reveal on scroll */
+      .section {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease-out;
+      }
+      .section.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">Diego DUAA</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portfolio">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+  <div class="hero-background"></div>
+  <h1 class="hero-title">Welcome to Portfolio DUAA KHALIFA</h1>
+</section>
+    <!-- About Me -->
+    <section id="about" class="section about container parallax">
+      <h2>About Me</h2>
+      <p>
+       I am Diego DUAA KHALIFA, a passionate Full-Stack Developer with a love for creating modern, responsive, and interactive web experiences. I specialize in crafting clean, user-friendly interfaces and writing efficient backend code to bring ideas to life. Constantly exploring the latest technologies, I aim to deliver high-quality digital solutions with strong visual impact.
+      </p>
+      <div class="language-marquee">
+        <span class="language-slow">HTML</span>
+        <span class="language-slow">CSS</span>
+        <span class="language-slow">Bootstrap 5</span>
+        <span class="language-slow">JavaScript</span>
+        <span class="language-slow">React.js</span>
+        <span class="language-slow">Node.js</span>
+      </div>
+   <div class="skills-section d-flex flex-wrap justify-content-center gap-3 mt-4">
+  <div class="skill-card p-3 text-center" style="width: 180px; background: rgba(0,255,255,0.1); border-radius: 12px;">
+    <p>HTML & CSS</p>
+    <div class="progress" style="height: 20px;">
+      <div class="progress-bar bg-info" style="width: 0%">95%</div>
+    </div>
+  </div>
+
+  <div class="skill-card p-3 text-center" style="width: 180px; background: rgba(0,255,255,0.1); border-radius: 12px;">
+    <p>Bootstrap 5</p>
+    <div class="progress" style="height: 20px;">
+      <div class="progress-bar bg-success" style="width: 0%">98%</div>
+    </div>
+  </div>
+
+  <div class="skill-card p-3 text-center" style="width: 180px; background: rgba(0,255,255,0.1); border-radius: 12px;">
+    <p>JavaScript</p>
+    <div class="progress" style="height: 20px;">
+      <div class="progress-bar bg-warning" style="width: 0%">92%</div>
+    </div>
+  </div>
+
+  <div class="skill-card p-3 text-center" style="width: 180px; background: rgba(0,255,255,0.1); border-radius: 12px;">
+    <p>React</p>
+    <div class="progress" style="height: 20px;">
+      <div class="progress-bar bg-danger" style="width: 0%">85%</div>
+    </div>
+  </div>
+
+  <div class="skill-card p-3 text-center" style="width: 180px; background: rgba(0,255,255,0.1); border-radius: 12px;">
+    <p>Node.js / Backend</p>
+    <div class="progress" style="height: 20px;">
+      <div class="progress-bar bg-secondary" style="width: 0%">80%</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Animate progress bars when visible
+  const skillCards = document.querySelectorAll('.skill-card');
+
+  function animateSkills() {
+    skillCards.forEach(card => {
+      const bar = card.querySelector('.progress-bar');
+      const top = card.getBoundingClientRect().top;
+      if (top < window.innerHeight - 50) {
+        bar.style.width = bar.innerText; // Animate to the percentage
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateSkills);
+  window.addEventListener('load', animateSkills);
+</script>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section services container parallax">
+      <h2>My Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card">
+            <h4>Web Design</h4>
+            <p>Responsive, modern, user-friendly designs.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <h4>Web Development</h4>
+            <p>Front & Back-end development with modern tech.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <h4>UI/UX Design</h4>
+            <p>Creative interfaces for better engagement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section portfolio container parallax">
+  <h1 class="text-center">Portfolio</h1>
+  <div class="portfolio-grid mt-5">
+    <a href="https://remarkable-unicorn-5e7210.netlify.app"><img src="./مشروع السله.jpeg" alt="Project 1" /></a>   
+    <a href="https://github.com/duaakalifehuseyn-dotcom/Karatee"><img alt="./Karatee" /></a>   
+    <a href=""><img src="https://picsum.photos/id/1018/400/300" alt="Project 3" /></a>   
+    <a href=""><img src="https://picsum.photos/id/1020/400/300" alt="Project 4" /></a>   
+    <a href=""><img src="https://picsum.photos/id/1024/400/300" alt="Project 5" /></a>   
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Contact -->
+  <!-- Contact Section -->
+<section id="contact" class="section container py-5">
+  <h2 class="section-title text-center mb-5" style="color:#00eaff; font-weight:bold; font-size:2.5rem; text-shadow: 0 0 10px #00eaff;">
+    Contact Me
+  </h2>
+
+  <div class="row g-4">
+
+    <!-- Contact Form -->
+    <div class="col-lg-6">
+      <div class="p-4 shadow-lg rounded-4" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); border:1px solid rgba(0,230,255,0.3);">
+        <form>
+          <div class="mb-3">
+            <label class="form-label text-white fw-bold">Your Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-white fw-bold">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-white fw-bold">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Write your message"></textarea>
+          </div>
+
+          <button type="submit" class="btn w-100 fw-bold" 
+            style="background: linear-gradient(90deg, #00eaff, #0077ff); color: white; font-size: 18px; border-radius: 50px;">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="col-lg-6 d-flex justify-content-center align-items-center">
+      <div class="p-4 shadow-lg rounded-4" 
+           style="background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border:1px solid rgba(0,230,255,0.3); width:100%;">
+        <ul class="list-unstyled text-white mb-0" style="font-size: 18px; line-height: 2.5;">
+          
+          <!-- Email -->
+          <li class="d-flex align-items-center mb-3">
+            <i class="bi bi-envelope-fill me-3" style="color:#00eaff; font-size:22px;"></i>
+            <div>
+              <strong>Email:</strong> 
+              <a href="mailto:ghbcjnbf@gmail.com" style="color:#00eaff; text-decoration:none;">ghbcjnbf@gmail.com</a>
+            </div>
+          </li>
+
+          <!-- WhatsApp -->
+          <li class="d-flex align-items-center mb-3">
+            <i class="bi bi-whatsapp me-3" style="color:#00eaff; font-size:22px;"></i>
+            <div>
+              <strong>WhatsApp:</strong> 
+              <a href="https://wa.me/905054775670" target="_blank" style="color:#00eaff; text-decoration:none;">+90 535 987 31 57</a>
+            </div>
+          </li>
+
+          <!-- Facebook -->
+          <li class="d-flex align-items-center mb-3">
+            <i class="bi bi-facebook me-3" style="color:#00eaff; font-size:22px;"></i>
+            <div>
+              <strong>Facebook:</strong> 
+              <a href="https://www.facebook.com/username" target="_blank" style="color:#00eaff; text-decoration:none;">Duaa Khalifa</a>
+            </div>
+          </li>
+
+          <!-- Instagram -->
+          <li class="d-flex align-items-center">
+            <i class="bi bi-instagram me-3" style="color:#00eaff; font-size:22px;"></i>
+            <div>
+              <strong>Instagram:</strong> 
+              <a href="https://instagram.com/huseyn_ylmaz01" target="_blank" style="color:#00eaff; text-decoration:none;">@Duaa_Khalifa</a>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Footer -->
+<footer class="text-center py-4" style="background: rgba(0,0,0,0.7); color:#00eaff; text-shadow: 0 0 5px #00eaff;">
+  <p class="mb-0">
+    Thank you for visiting! Let’s stay connected — I’d love to hear from you.<br>
+    Feel free to reach out for collaborations or projects. Follow me on social media for updates and new projects.
+  </p>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+
+     // ====== Hero Images Show ======
+document.querySelectorAll(".hero-grid img").forEach((img, i) => {
+  setTimeout(() => img.classList.add("show"), i * 300);
+});
+
+// ====== Progress Bars Animation ======
+window.addEventListener("scroll", () => {
+  const skills = document.querySelectorAll(".skills-section .progress-bar");
+  const aboutSection = document.getElementById("about");
+  const top = aboutSection.getBoundingClientRect().top;
+  if (top < window.innerHeight - 100) {
+    skills.forEach((bar) => (bar.style.width = bar.innerText));
+  }
+
+  document.querySelectorAll(".section").forEach((sec) => {
+    const topSec = sec.getBoundingClientRect().top;
+    if (topSec < window.innerHeight - 100) {
+      sec.classList.add("show");
+    }
+  });
+
+  const navbar = document.querySelector(".navbar");
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+
+// ====== Canvas Particles Optimized ======
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+let w = (canvas.width = window.innerWidth);
+let h = (canvas.height = window.innerHeight);
+
+const neonColors = ["#0ff", "#ff0", "#f0f", "#0f0"];
+const PARTICLE_COUNT = 80; // قلل العدد لتخفيف lag
+const particles = [];
+
+// إنشاء الجسيمات
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    radius: Math.random() * 2 + 1,
+    color: neonColors[Math.floor(Math.random() * neonColors.length)],
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, w, h);
+
+  // تحريك الجسيمات ورسمها
+  particles.forEach((p) => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > w) p.vx *= -1;
+    if (p.y < 0 || p.y > h) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 5; // أقل قيمة لتخفيف الحسابات
+    ctx.shadowColor = p.color;
+    ctx.fill();
+  });
+
+  // رسم خطوط بين أقرب جسيمات فقط لتقليل العمليات
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < Math.min(i + 20, particles.length); j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = particles[i].color;
+        ctx.globalAlpha = 0.15;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+});
+    </script>
+  </body>
+</html>
